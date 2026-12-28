@@ -1,0 +1,6 @@
+{
+  "name": "LudhianaExpo",
+  "description": "Industry Without Boundaries — A 24x7 online MSME industrial exhibition for Ludhiana manufacturers, suppliers, and global buyers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
