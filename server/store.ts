@@ -16,8 +16,8 @@ import type {
   Rfq,
   SubscriptionPlan,
   UserRole,
-} from '../src/shared/types';
-import { MASKED_CONTACT_PREVIEW } from '../src/shared/logic';
+} from '../src/shared/types.ts';
+import { MASKED_CONTACT_PREVIEW } from '../src/shared/logic.ts';
 
 export interface StoredUser {
   id: string;
@@ -1510,9 +1510,6 @@ class Store {
   private state: DatabaseState;
 
   constructor() {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
     if (fs.existsSync(DATA_FILE)) {
       try {
         const raw = fs.readFileSync(DATA_FILE, 'utf-8');
@@ -1532,9 +1529,16 @@ class Store {
   }
 
   persist(): void {
-    const tmp = `${DATA_FILE}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(this.state, null, 2), 'utf-8');
-    fs.renameSync(tmp, DATA_FILE);
+    try {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true });
+      }
+      const tmp = `${DATA_FILE}.tmp`;
+      fs.writeFileSync(tmp, JSON.stringify(this.state, null, 2), 'utf-8');
+      fs.renameSync(tmp, DATA_FILE);
+    } catch (err) {
+      console.warn('Could not persist store to disk; continuing in memory:', err);
+    }
   }
 
   newId(prefix: string): string {

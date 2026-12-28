@@ -1,7 +1,6 @@
 import crypto from 'node:crypto';
 import path from 'node:path';
 import express, { type NextFunction, type Request, type Response } from 'express';
-import { createServer as createViteServer } from 'vite';
 import { z } from 'zod';
 import {
   filterAndSortProducts,
@@ -11,15 +10,15 @@ import {
   isValidUdyam,
   sanitizeIndustryForPublic,
   validatePasswordStrength,
-} from './src/shared/logic';
+} from './src/shared/logic.ts';
 import type {
   AuthUser,
   EnquiryStatus,
   ManufacturerAnalytics,
   PlatformStats,
   VerificationStatus,
-} from './src/shared/types';
-import { hashPassword, store, verifyPassword, type StoredUser } from './server/store';
+} from './src/shared/types.ts';
+import { hashPassword, store, verifyPassword, type StoredUser } from './server/store.ts';
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 3000);
@@ -1274,6 +1273,7 @@ app.post('/api/admin/industries/:id/feature', requireAuth, requireRole(['admin']
 async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -1288,7 +1288,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`LudhianaExpo server running on http://localhost:${PORT}`);
+    console.log(`LudhianaExpo server running on http://0.0.0.0:${PORT}`);
   });
 }
 
